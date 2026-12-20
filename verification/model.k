@@ -22,7 +22,7 @@ fn main() {
                 let rc = id_multihash::parse_digest(raw[..], mh);
                 var ok = true;
                 if want {
-                    if rc != 0 || mh.code != (codes[ci] as i64) || mh.digest_len != decls[di] || mh.digest_offset != 2 { ok = false; }
+                    if rc != 0 || mh.code != codes[ci] || mh.digest_len != decls[di] || mh.digest_offset != 2 { ok = false; }
                 } else {
                     if rc == 0 || mh.digest_len != 0 { ok = false; }
                 }

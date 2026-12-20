@@ -21,5 +21,15 @@ fn main() {
     var b3: u8[>..] = [];
     b3.push(0x1e); b3.push(2); b3.push(9); b3.push(8);
     assert(id_multihash::parse_digest(b3[..], mh) == 0 && mh.code == 0x1e && mh.digest_len == 2);
+
+    // 04: multi-byte uvarint code & truncated uvarint rejection
+    var mv: u8[>..] = [];
+    mv.push(0x80); mv.push(0x01); mv.push(1); mv.push(0xff);
+    assert(id_multihash::parse_digest(mv[..], mh) == 2);
+    var trunc: u8[>..] = [];
+    trunc.push(0x80);
+    let rc_tr = id_multihash::parse_digest(trunc[..], mh);
+    assert(rc_tr == 1 && id_multihash::multihash_diagnostic(rc_tr) == "truncated or invalid varint header");
+    assert(id_multihash::multihash_diagnostic(0) == "ok");
     print("E2E OK");
 }
