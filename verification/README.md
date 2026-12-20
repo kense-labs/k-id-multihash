@@ -1,0 +1,28 @@
+# 有限域契约验证
+
+- 实现提交 `832b8e71a7511773903c1f24bab276dccaf834d5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- [端到端程序](../tests/e2e.k) 通过。验证范围为Multihash 自描述摘要解析器，解码无符号 LEB128 算法码与长度并校验摘要载荷精确匹配无截断无冗余尾字节。
+- [独立判据及枚举](model.k) 生成 27 个观察值，期望为真的有 4 个，为假的有 23 个。
+- 输入边界为构造合法 sha2-256(0x12)/blake3(0x1e) 帧与截断、尾冗余字节、未知码样本，验证严格成帧边界。
+- 契约文件 SHA-256 为 `4346f6e75d2f30e6e58d8b8d2f59c7cb4d81a81c730111ab50eb13bfe8422545`。
+
+## 结果
+
+```text
+states: 53 generated, 27 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=26 Evaluate=26
+VERDICT: PASS
+states: 55 generated, 28 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=27 Evaluate=27
+VERDICT: PASS
+```
+
+TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的循环确定。每行包含编号、独立预期、实际判定与后置条件。模型校验判定相符且后置条件成立。检查对象是实际 K 代码在有限域内的结果表，不覆盖未枚举输入、真实并发交错、编译器正确性或外部服务行为。
+
+## 反例
+
+在临时副本把 `if rem != dlen` 改为 `if rem < dlen` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+
+## 复核
+
+运行 `k run tests/e2e.k` 和 `k run verification/model.k`。正式复核使用 kense 主仓库的 [验证脚本](https://github.com/kense-labs/kense/blob/main/ecosystem/verify.py) 和 dmoka/skills 的 model-check-design 工具。
