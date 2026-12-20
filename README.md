@@ -1,6 +1,6 @@
 # k-id-multihash
 
-K0191 · 自描述摘要 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0191 · 自描述摘要 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Multihash 自描述摘要解析器，解码无符号 LEB128 算法码与长度并校验摘要载荷精确匹配无截断无冗余尾字节。
 
@@ -11,7 +11,7 @@ Multihash 自描述摘要解析器，解码无符号 LEB128 算法码与长度�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import id_multihash;`：
 
 ```sh
-k add kense-labs/k-id-multihash --version "^0.1.0"
+k add kense-labs/k-id-multihash --version "^0.1.1"
 k lock
 k audit
 ```
