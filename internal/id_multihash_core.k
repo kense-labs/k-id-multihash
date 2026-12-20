@@ -1,4 +1,4 @@
-namespace core;
+namespace id_multihash_core;
 import std;
 
 fn read_uvarint(raw: const u8[:], pos: i64&, val_out: i64&) -> bool {

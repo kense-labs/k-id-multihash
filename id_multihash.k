@@ -1,6 +1,6 @@
 namespace id_multihash;
 import std;
-import .internal.core;
+import .internal.id_multihash_core;
 
 struct Multihash {
     code:          i64 = 0,
@@ -20,9 +20,9 @@ fn parse_digest(raw: const u8[:], out: Multihash&) -> i64 {
     var pos:  i64 = 0;
     var code: i64 = 0;
     var dlen: i64 = 0;
-    if !core::read_uvarint(raw, pos, code) { return 1; }
-    if !core::read_uvarint(raw, pos, dlen) { return 1; }
-    if !core::known_hash_code(code) { return 2; }
+    if !id_multihash_core::read_uvarint(raw, pos, code) { return 1; }
+    if !id_multihash_core::read_uvarint(raw, pos, dlen) { return 1; }
+    if !id_multihash_core::known_hash_code(code) { return 2; }
     if dlen < 1 || dlen > 64 { return 3; }
     let rem = raw.len - pos;
     if rem != dlen {
