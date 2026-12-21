@@ -1,14 +1,20 @@
 namespace id_multihash_core;
 import std;
 
-inline fn _k_at(b: const u8[:], i: i64) -> u8 {
-    return if i >= 0 && i < b.len { b[i] } else { 0 };
-}
 inline fn read_uvarint(raw: const u8[:], pos: i64&, val_out: i64&) -> bool {
-    var acc:   i64 = 0;
-    var shift: i64 = 0;
-    while pos < raw.len && shift < 35 {
-        let b = _k_at(raw[..], pos) as i64;
+    let n = raw.len;
+    if pos < 0 || pos >= n { return false; }
+    let b0 = raw[pos] as i64;
+    if (b0 & 128) == 0 {
+        pos += 1;
+        val_out = b0;
+        return true;
+    }
+    var acc: i64 = b0 & 127;
+    pos += 1;
+    var shift: i64 = 7;
+    while pos < n && shift < 35 {
+        let b = raw[pos] as i64;
         pos += 1;
         acc |= (b & 127) << shift;
         if (b & 128) == 0 {
@@ -18,6 +24,17 @@ inline fn read_uvarint(raw: const u8[:], pos: i64&, val_out: i64&) -> bool {
         shift += 7;
     }
     return false;
+}
+
+inline fn write_uvarint(val: i64, out: u8[>..]& ) -> bool {
+    if val < 0 { return false; }
+    var v = val;
+    while v >= 128 {
+        out.push(((v & 127) | 128) as u8);
+        v = v >> 7;
+    }
+    out.push((v & 127) as u8);
+    return true;
 }
 
 inline fn known_hash_code(code: i64) -> bool {

@@ -2,6 +2,11 @@
 
 All notable changes to `k-id-multihash` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `encode_digest`, `is_valid`, `digest_slice`, `multihash_eq`, `code_name`, and `expected_digest_len` to `id_multihash`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

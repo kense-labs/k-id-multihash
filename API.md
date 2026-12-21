@@ -3,8 +3,14 @@
 建议导入名为 `id_multihash`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_digest(input, options) -> Result
-multihash_diagnostic(error) -> Diagnostic
+parse_digest(raw: const u8[:], out: Multihash&) -> i64
+encode_digest(code: i64, digest: const u8[:], out: u8[>..]&) -> i64
+is_valid(raw: const u8[:]) -> bool
+digest_slice(raw: const u8[:], mh: Multihash) -> const u8[:]
+multihash_eq(a: const u8[:], b: const u8[:]) -> bool
+code_name(code: i64) -> const u8[:]
+expected_digest_len(code: i64) -> i64
+multihash_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
