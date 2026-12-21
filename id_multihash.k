@@ -8,14 +8,14 @@ struct Multihash {
     digest_offset: i64 = 0,
 }
 
-fn multihash_diagnostic(rc: i64) -> const u8[:] {
+inline fn multihash_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated or invalid varint header"; }
     if rc == 2 { return "unknown multihash algorithm code"; }
     return "digest length mismatch";
 }
 
-fn parse_digest(raw: const u8[:], out: Multihash&) -> i64 {
+inline fn parse_digest(raw: const u8[:], out: Multihash&) -> i64 {
     out = Multihash { .. };
     var pos:  i64 = 0;
     var code: i64 = 0;
