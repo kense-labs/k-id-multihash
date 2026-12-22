@@ -46,4 +46,10 @@ fn main() {
         && id_multihash::code_name(0x13) == "sha2-512"
         && id_multihash::multihash_eq(enc[..], enc[..]);
     law(k, true, erc == 0, post_enc);
+
+    // Multi-byte length takes the general varint decoder. Trailing bytes must be rejected.
+    let oversized: u8[5] = [0x12, 0x81, 0, 1, 2];
+    var decoded = id_multihash::Multihash { .. };
+    let status = id_multihash::parse_digest(oversized[..], decoded);
+    law(k + 1, false, status == 0, decoded.digest_len == 0 && !id_multihash::is_valid(oversized[..]));
 }
