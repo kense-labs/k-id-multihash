@@ -4,5 +4,12 @@
   "mutant": [
     "if rem != dlen",
     "if rem < dlen"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 29,
+    "prefix": 28,
+    "previousFull": 27,
+    "previousSource": "0db6c9b5a759106a259055c457f9dfaf7a476340",
+    "preservedRowsSha256": "12b876b280f9a70e9508a3a19ba22599ffc0c050ff3480b47b95e483d9c4f3ff"
+  }
 }
